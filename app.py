@@ -152,7 +152,7 @@ with st.expander("Modal, risiko, dan biaya broker"):
     risiko = b.number_input("Risiko per transaksi (%)", 0.1, 5.0, 1.0, 0.1,
                             help="Kerugian maksimal yang Anda terima kalau harga kena batas jual.") / 100
     maks = c.number_input("Maksimal per saham (% modal)", 5, 100, 20, 5) / 100
-    a, b, c, d = st.columns(4)
+    a, b, c, d = st.columns(4, vertical_alignment="bottom")
     min_nilai = a.number_input("Transaksi harian minimal (Rp miliar)", 0.0, None, 10.0, 1.0,
                                help="Turunkan untuk melihat saham yang lebih sepi. Saham sepi lebih sulit dijual.") * 1e9
     min_harga = b.number_input("Harga minimal (Rp)", 1, None, 100, 10)
@@ -163,18 +163,15 @@ tabel, pasar = hasil_pindai(g["versi"], min_nilai, min_harga)
 ihsg = g["data"]["ihsg"]
 
 # Kondisi pasar
-kiri, kanan = st.columns([3, 2])
-with kiri:
-    if ihsg is not None and len(ihsg) > 200:
-        rata = ihsg.rolling(200).mean().iloc[-1]
-        kuat = ihsg.iloc[-1] > rata
-        st.markdown(f"**IHSG {m.rb(ihsg.iloc[-1])}** ({persen(ihsg.iloc[-1] / ihsg.iloc[-2] - 1)}), "
-                    f"{'di atas' if kuat else 'di bawah'} rata-rata 200 hari ({m.rb(rata)}). "
-                    + ("Tren pasar naik." if kuat else "**Tren pasar turun, lebih hati-hati membeli.**"))
-    else:
-        st.markdown("Data IHSG tidak tersedia saat ini.")
-with kanan:
-    st.markdown(f"Data penutupan **{tgl(pasar)}**, {len(tabel)} saham.")
+if ihsg is not None and len(ihsg) > 200:
+    rata = ihsg.rolling(200).mean().iloc[-1]
+    kuat = ihsg.iloc[-1] > rata
+    st.markdown(f"**IHSG {m.rb(ihsg.iloc[-1])}** ({persen(ihsg.iloc[-1] / ihsg.iloc[-2] - 1)}), "
+                f"{'di atas' if kuat else 'di bawah'} rata-rata 200 hari ({m.rb(rata)}). "
+                + ("Tren pasar naik." if kuat else "**Tren pasar turun, lebih hati-hati membeli.**"))
+else:
+    st.markdown("Data IHSG tidak tersedia saat ini.")
+st.markdown(f"Data penutupan **{tgl(pasar)}**, {len(tabel)} saham.")
 if g["tunda"] and dt.datetime.now() < g["tunda"]:
     st.warning("Data terbaru belum bisa diambil, jadi yang tampil masih data lama. Aplikasi mencoba lagi dalam 15 menit.")
 n_gagal = len(g["data"]["gagal"])
@@ -325,12 +322,13 @@ def cek_saham():
             st.markdown(f"Sejak {tgl(r.index[0])}: **{len(t)} transaksi, {int((t.hasil > 0).sum())} untung**, "
                         f"rata-rata {persen(t.hasil.mean())} per transaksi setelah biaya. "
                         "Jumlahnya terlalu sedikit untuk jadi patokan.")
-            st.dataframe(pd.DataFrame({"Beli": t.masuk.dt.date, "Harga beli": t.beli, "Jual": t.keluar.dt.date,
-                                       "Harga jual": t.jual, "Hasil (%)": (t.hasil * 100).round(1),
-                                       "Status": t.selesai.map({True: "Selesai", False: "Berjalan"})})[::-1],
-                         hide_index=True, width="stretch")
         else:
             st.markdown("Belum pernah ada sinyal beli pada data yang tersedia.")
+    if len(t):
+        st.dataframe(pd.DataFrame({"Beli": t.masuk.dt.date, "Harga beli": t.beli, "Jual": t.keluar.dt.date,
+                                   "Harga jual": t.jual, "Hasil (%)": (t.hasil * 100).round(1),
+                                   "Status": t.selesai.map({True: "Selesai", False: "Berjalan"})})[::-1],
+                     hide_index=True, width="stretch")
 
 
 def posisi():
