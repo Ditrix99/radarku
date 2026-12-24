@@ -40,6 +40,7 @@ AMMN,Amman Mineral Internasional
 AMMS,Agung Menjangan Mas
 AMOR,Ashmore Asset Management Indon
 AMRT,Sumber Alfaria Trijaya
+ANDA,Andalan Artha Primanusa
 ANDI,Andira Agro
 ANJT,Austindo Nusantara Jaya
 ANTM,Aneka Tambang
@@ -69,6 +70,7 @@ ASLC,Autopedia Sukses Lestari
 ASLI,Asri Karya Lestari
 ASMI,Asuransi Maximus Graha Persada
 ASPI,Andalan Sakti Primaindo
+ASPR,Asia Pramulia
 ASRI,Alam Sutera Realty
 ASRM,Asuransi Ramayana
 ASSA,Adi Sarana Armada
@@ -84,6 +86,7 @@ AYLS,Agro Yasa Lestari
 BABP,Bank MNC Internasional
 BABY,Multitrend Indo
 BACA,Bank Capital Indonesia
+BACH,Bach Multi Global
 BAIK,Bersama Mencapai Puncak
 BAJA,Saranacentral Bajatama
 BALI,Bali Towerindo Sentra
@@ -138,6 +141,7 @@ BKDP,Bukit Darmo Property
 BKSL,Sentul City
 BKSW,Bank QNB Indonesia
 BLES,Superior Prima Sukses
+BLOG,Trimitra Trans Persada
 BLTA,Berlian Laju Tanker
 BLTZ,Graha Layar Prima
 BLUE,Berkah Prima Perkasa
@@ -180,6 +184,7 @@ BTON,Betonjaya Manunggal
 BTPN,Bank SMBC Indonesia
 BTPS,Bank BTPN Syariah
 BUAH,Segar Kumala Indonesia
+BUAT,Bumi Atsiri Prima
 BUDI,Budi Starch & Sweetener
 BUKA,Bukalapak.com
 BUKK,Bukaka Teknik Utama
@@ -203,10 +208,12 @@ CBPE,Citra Buana Prasida
 CBRE,Cakra Buana Resources Energi
 CBUT,Citra Borneo Utama
 CCSI,Communication Cable Systems In
+CDIA,Chandra Daya Investasi
 CEKA,Wilmar Cahaya Indonesia
 CENT,Centratama Telekomunikasi Indo
 CFIN,Clipan Finance Indonesia
 CGAS,Citra Nusantara Gemilang
+CHEK,Diastika Biotekindo
 CHEM,Chemstar Indonesia
 CHIP,Pelita Teknologi Global
 CINT,Chitose Internasional
@@ -224,6 +231,7 @@ CNMA,Nusantara Sejahtera Raya
 CNTX,Century Textile Industry
 COAL,Black Diamond Resources
 COCO,Wahana Interfood Nusantara
+COIN,Indokripto Koin Semesta
 COWL,Cowell Development
 CPIN,Charoen Pokphand Indonesia
 CPRI,Capri Nusa Satu Properti
@@ -258,6 +266,7 @@ DIGI,Arkadia Digital Media
 DILD,Intiland Development
 DIVA,Distribusi Voucher Nusantara
 DKFT,Central Omega Resources
+DKHH,Cipta Sarana Medika
 DLTA,Delta Djakarta
 DMAS,Puradelta Lestari
 DMMX,Digital Mediatama Maxima
@@ -286,7 +295,9 @@ ELIT,Data Sinergitama Jaya
 ELPI,Pelayaran Nasional Ekalya Purn
 ELSA,Elnusa
 ELTY,Bakrieland Development
+EMAS,Merdeka Gold Resources
 EMDE,Megapolitan Developments
+EMMI,Esa Medika Mandiri
 EMTK,Elang Mahkota Teknologi
 ENAK,Champ Resto Indonesia
 ENRG,Energi Mega Persada
@@ -316,6 +327,7 @@ FLMC,Falmaco Nonwoven Industri
 FMII,Fortune Mate Indonesia
 FOLK,Multi Garam Utama
 FOOD,Sentra Food Indonesia
+FORE,Fore Kopi Indonesia
 FORU,Fortune Indonesia
 FORZ,Forza Land Indonesia
 FPNI,Lotte Chemical Titan
@@ -445,6 +457,8 @@ JATI,Informasi Teknologi Indonesia
 JAWA,Jaya Agra Wattie
 JAYA,Armada Berjaya Trans
 JECC,Jembo Cable Company
+JECX,Nitrasanata Dharma
+JELI,Niramas Utama
 JGLE,Graha Andrasentra Propertindo
 JIHD,Jakarta International Hotels &
 JKON,Jaya Konstruksi Manggala Prata
@@ -457,6 +471,7 @@ JSMR,Jasa Marga
 JSPT,Jakarta Setiabudi Internasiona
 JTPE,Jasuindo Tiga Perkasa
 KAEF,Kimia Farma
+KAQI,Jantra Grupo Indonesia
 KARW,Meratus Jasa Prima
 KAYU,Darmi Bersaudara
 KBAG,Karya Bersama Anugerah
@@ -555,6 +570,7 @@ MDIA,Intermedia Capital
 MDIY,Daya Intiguna Yasa
 MDKA,Merdeka Copper Gold
 MDKI,Emdeki Utama
+MDLA,Medela Potentia
 MDLN,Modernland Realty
 MDRN,Modern Internasional
 MEDC,Medco Energi Internasional
@@ -562,6 +578,7 @@ MEDS,Hetzer Medical Indonesia
 MEGA,Bank Mega
 MEJA,Harta Djaya Karya
 MENN,Menn Teknologi Indonesia
+MERI,Merry Riana Edukasi
 MERK,Merck
 META,Nusantara Infrastructure
 MFIN,Mandala Multifinance
@@ -574,6 +591,7 @@ MICE,Multi Indocitra
 MIDI,Midi Utama Indonesia
 MIKA,Mitra Keluarga Karyasehat
 MINA,Sanurhasta Mitra
+MINE,Sinar Terang Mandiri
 MIRA,Mitra International Resources
 MITI,Mitra Investindo
 MKAP,Multikarya Asia Pasifik Raya
@@ -678,12 +696,14 @@ PGUN,Pradiksi Gunatama
 PICO,Pelangi Indah Canindo
 PIPA,Multi Makmur Lemindo
 PJAA,Pembangunan Jaya Ancol
+PJHB,Pelayaran Jaya Hidup Baru
 PKPK,Perdana Karya Perkasa
 PLAN,Planet Properindo Jaya
 PLAS,Polaris Investama
 PLIN,Plaza Indonesia Realty
 PMJS,Putra Mandiri Jembar
 PMMP,Panca Mitra Multiperdana
+PMUI,Prima Multi Usaha Indonesia
 PNBN,Bank Pan Indonesia
 PNBS,Bank Panin Dubai Syariah
 PNGO,Pinago Utama
@@ -706,8 +726,10 @@ PPRO,PP Properti
 PRAS,Prima Alloy Steel Universal
 PRAY,Famon Awal Bros Sedaya
 PRDA,Prodia Widyahusada
+PRDL,Prodia Diagnostic Line
 PRIM,Royal Prima
 PSAB,J Resources Asia Pasifik
+PSAT,Pancaran Samudera Transport
 PSDN,Prasidha Aneka Niaga
 PSGO,Palma Serasih
 PSKT,Red Planet Indonesia
@@ -735,6 +757,7 @@ RAFI,Sari Kreasi Boga
 RAJA,Rukun Raharja
 RALS,Ramayana Lestari Sentosa
 RANC,Supra Boga Lestari
+RANS,Rans Entertainmen Indonesia
 RATU,Raharja Energi Cepu
 RBMS,Ristia Bintang Mahkotasejati
 RCCC,Utama Radar Cahaya
@@ -747,6 +770,7 @@ RICY,Ricky Putra Globalindo
 RIGS,Rig Tenders Indonesia
 RIMO,Rimo International Lestari
 RISE,Jaya Sukses Makmur Sentosa
+RLCO,Abadi Lestari Indonesia
 RMKE,RMK Energy
 RMKO,Royaltama Mulia Kontraktorindo
 ROCK,Rockfields Properti Indonesia
@@ -833,6 +857,7 @@ STTP,Siantar Top
 SUGI,Sugih Energy
 SULI,SLJ Global
 SUNI,Sunindo Pratama
+SUPA,Super Bank Indonesia
 SUPR,Solusi Tunas Pratama
 SURE,Super Energy
 SURI,Maja Agung Latexindo
@@ -921,6 +946,7 @@ VOKS,Voksel Electric
 VRNA,Mizuho Leasing Indonesia
 VTNY,Venteny Fortuna International
 WAPO,Wahana Pronatural
+WBSA,BSA Logistics Indonesia
 WEGE,Wijaya Karya Bangunan Gedung
 WEHA,WEHA Transportasi Indonesia
 WGSH,Wira Global Solusi
@@ -945,6 +971,7 @@ YELO,Yelooo Integra Datanet
 YOII,Asuransi Digital Bersama
 YPAS,Yanaprima Hastapersada
 YULE,Yulie Sekuritas Indonesia
+YUPI,Yupi Indo Jelly Gum
 ZATA,Bersama Zatta Jaya
 ZBRA,Dosni Roha Indonesia
 ZINC,Kapuas Prima Coal

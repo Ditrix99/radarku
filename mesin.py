@@ -41,7 +41,7 @@ def saham_baru():
 
     hasil, mulai = {}, 0
     while mulai < 2000:
-        r = yf.screen(yf.EquityQuery("eq", ["exchange", "JKT"]), offset=mulai, size=250,
+        r = yf.screen(yf.EquityQuery("eq", ["region", "id"]), offset=mulai, size=250,
                       sortField="ticker", sortAsc=True)
         isi = r.get("quotes", [])
         for q in isi:
@@ -250,10 +250,20 @@ def pindai(ind, nama, min_nilai, min_harga):
             ubah=b.close / r.close.iloc[-2] - 1 if len(r) > 1 else 0.0,
             stop=b.stop, batas=b.batas, masuk=b.masuk, puncak=b.puncak_besok, puncak_lama=b.puncak,
             kali_vol=b.volume / b.vol_rata if b.vol_rata else np.nan,
-            vol_butuh=KALI_VOLUME * d.volume.iloc[-20:].mean(), nilai=b.nilai,
+            vol_butuh=KALI_VOLUME * d.volume.iloc[-20:].mean(), nilai=b.nilai, nilai_hari=b.close * b.volume,
             hari=len(r) - 1 - beli[-1] if len(beli) else np.nan, tgl=r.index[-1], likuid=likuid,
         ))
     return pd.DataFrame(baris), pasar
+
+
+def ringkas_pasar(ind, hari=250):
+    """Per hari: persen saham di atas rata-rata 200 hari dan total nilai transaksi."""
+    ada = {k: d for k, d in ind.items() if len(d)}
+    acuan = pd.Series(1, pd.concat([pd.Series(d.index) for d in ada.values()]).value_counts().loc[lambda x: x > len(ada) * .3].index)
+    t = acuan.sort_index().index[-hari:]
+    atas = pd.DataFrame({k: (d.close > d.ma200).where(d.ma200.notna()).astype(float) for k, d in ada.items()}).reindex(t).ffill(limit=5)
+    nilai = pd.DataFrame({k: d.close * d.volume for k, d in ada.items()}).reindex(t).sum(axis=1)
+    return pd.DataFrame({"lebar": atas.mean(axis=1) * 100, "nilai": nilai})
 
 
 def nilai_posisi(d, harga, tanggal):
@@ -265,6 +275,47 @@ def nilai_posisi(d, harga, tanggal):
     kena = sejak[(sejak.close < stop) | (sejak.close < sejak.dasar)]
     return dict(stop=stop, batas=float(np.fmax(stop, d.dasar_besok.iloc[-1])),
                 jual_sejak=kena.index[0] if len(kena) else None, tutup=d.close.iloc[-1])
+
+
+# ------------------------------------------------------------------ emas
+GRAM_PER_OZ = 31.1034768
+PITA_EMAS = 0.03                     # harus lewat 3% dari rata-rata 200 hari supaya sinyal tidak bolak-balik
+PREMI_BELI, PREMI_JUAL = 1.042, 1.009  # harga Pegadaian dibanding harga dunia, rata-rata 11-23 Des 2026
+
+
+def ambil_emas(sekarang=None):
+    """Harga penutupan emas dunia dalam rupiah per gram."""
+    data = unduh(["GC=F", "IDR=X"], "5y")
+    if "GC=F" not in data or "IDR=X" not in data:
+        raise RuntimeError("harga emas atau kurs tidak tersedia")
+    seri = []
+    for s in ("GC=F", "IDR=X"):
+        c = data[s]["Close"].dropna()
+        c.index = pd.DatetimeIndex(c.index).tz_localize(None).normalize()
+        c = c[~c.index.duplicated(keep="last")].sort_index()
+        wajar = c.rolling(11, center=True, min_periods=1).median()
+        seri.append(c[(c / wajar - 1).abs() < 0.15])       # buang angka yang jelas salah
+    emas, kurs = seri
+    ny = sekarang or dt.datetime.now(ZoneInfo("America/New_York"))
+    akhir = ny.date() if ny.hour >= 17 else ny.date() - dt.timedelta(days=1)
+    emas = emas[emas.index <= pd.Timestamp(akhir)]
+    return (emas * kurs.reindex(emas.index, method="ffill") / GRAM_PER_OZ).dropna()
+
+
+def sinyal_emas(harga):
+    """Beli saat harga lewat 3% di atas rata-rata 200 hari, jual saat lewat 3% di bawahnya."""
+    d = pd.DataFrame({"harga": harga, "rata": harga.rolling(200).mean()})
+    pegang, status, sinyal = 0, [], []
+    for h, r in zip(d.harga, d.rata):
+        s = 0
+        if r == r:
+            if not pegang and h > r * (1 + PITA_EMAS):
+                pegang, s = 1, 1
+            elif pegang and h < r * (1 - PITA_EMAS):
+                pegang, s = 0, -1
+        status.append(pegang)
+        sinyal.append(s)
+    return d.assign(status=status, sinyal=sinyal)
 
 
 # ------------------------------------------------------------------ uji aturan
